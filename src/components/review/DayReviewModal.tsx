@@ -13,7 +13,6 @@ interface DayReviewModalProps {
 
 export function DayReviewModal({
   open,
-  dayPlan: _dayPlan,
   dayPlanTasks,
   onConfirm,
   onCancel,

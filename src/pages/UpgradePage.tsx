@@ -14,15 +14,13 @@ export function UpgradePage() {
   const [searchParams] = useSearchParams()
   const sessionId = searchParams.get('session_id')
   const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState(false)
+  const [success] = useState(() => !!sessionId)
 
   useEffect(() => {
-    if (sessionId) {
-      setSuccess(true)
-      const timer = setTimeout(() => navigate('/plan'), 3000)
-      return () => clearTimeout(timer)
-    }
-  }, [sessionId, navigate])
+    if (!success) return
+    const timer = setTimeout(() => navigate('/plan'), 3000)
+    return () => clearTimeout(timer)
+  }, [success, navigate])
 
   const handleUpgrade = async () => {
     if (!user) return

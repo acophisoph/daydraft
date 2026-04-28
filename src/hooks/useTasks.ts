@@ -11,7 +11,6 @@ export function useTasks(userId: string | undefined) {
 
   const fetchTasks = useCallback(async () => {
     if (!userId) return
-    setLoading(true)
     try {
       const { data, error } = await supabase
         .from(table('tasks'))
@@ -30,6 +29,7 @@ export function useTasks(userId: string | undefined) {
   }, [userId, addToast])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchTasks()
   }, [fetchTasks])
 

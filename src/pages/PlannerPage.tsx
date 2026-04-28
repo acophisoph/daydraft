@@ -56,6 +56,7 @@ export function PlannerPage() {
       if (data) setUserSettings(data)
     }
     init()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id])
 
   const handleAddTaskToPlan = async (taskId: string, minutes: number, task?: Task) => {

@@ -12,12 +12,11 @@ export function SettingsPage() {
   const { addToast } = useToast()
   const [settings, setSettings] = useState<UserSettings | null>(null)
   const [startTime, setStartTime] = useState('09:00')
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
     if (!user) return
-    setLoading(true)
     supabase.from(table('user_settings')).select('*').eq('user_id', user.id).maybeSingle()
       .then(({ data }: { data: UserSettings | null }) => {
         if (data) {
@@ -26,6 +25,7 @@ export function SettingsPage() {
         }
         setLoading(false)
       })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id])
 
   const handleSave = async () => {

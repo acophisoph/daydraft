@@ -16,8 +16,11 @@ export function QuickCaptureModal({ open, onClose, onAddTask }: QuickCaptureModa
 
   useEffect(() => {
     if (open) {
-      setValue('')
-      setTimeout(() => inputRef.current?.focus(), 50)
+      const timer = setTimeout(() => {
+        setValue('')
+        inputRef.current?.focus()
+      }, 0)
+      return () => clearTimeout(timer)
     }
   }, [open])
 

@@ -2,9 +2,11 @@ import { useDroppable } from '@dnd-kit/core'
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import type { DayPlanTask } from '@/types'
 import { TimeBlock } from './TimeBlock'
+import { NotificationPrompt } from './NotificationPrompt'
 import { calculateStartTimes, formatDate, formatDuration, totalMinutes } from '@/lib/utils'
 import { PanelSkeleton } from '@/components/ui/Skeleton'
 import { Button } from '@/components/ui/Button'
+import { useTaskNotifications } from '@/hooks/useTaskNotifications'
 
 interface DayScheduleProps {
   dayPlanTasks: DayPlanTask[]
@@ -32,6 +34,7 @@ export function DaySchedule({
 }: DayScheduleProps) {
   const { setNodeRef, isOver } = useDroppable({ id: 'today-schedule' })
   const startTimes = calculateStartTimes(dayPlanTasks, dayStartTime)
+  const { permission, requestPermission } = useTaskNotifications(dayPlanTasks, dayStartTime)
   const total = totalMinutes(dayPlanTasks)
   const completedCount = dayPlanTasks.filter(t => t.completed_at).length
 
@@ -61,6 +64,10 @@ export function DaySchedule({
           </span>
         )}
       </div>
+
+      {permission === 'default' && dayPlanTasks.length > 0 && (
+        <NotificationPrompt onEnable={requestPermission} />
+      )}
 
       <SortableContext
         items={dayPlanTasks.map(t => t.id)}
